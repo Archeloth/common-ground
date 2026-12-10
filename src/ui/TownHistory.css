@@ -13,8 +13,8 @@
   display: flex;
   gap: 0.2rem;
   padding: 0.2rem;
-  border-radius: 0.6rem;
-  background: var(--surface-soft);
+  border-radius: var(--cut-s);
+  background: var(--paper-deep);
 }
 
 .history-tab {
@@ -30,9 +30,9 @@
 }
 
 .history-tab.active {
-  background: #fff;
+  background: var(--paper);
   color: var(--ink-strong);
-  box-shadow: 0 1px 3px rgba(31, 43, 28, 0.18);
+  box-shadow: 0 2px 0 var(--paper-edge);
 }
 
 .history-chart {

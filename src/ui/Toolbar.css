@@ -6,38 +6,51 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.4rem;
+  gap: 0.55rem;
   max-width: calc(100% - 1.5rem);
 }
 
+/* One strip of paper with the menus written on it. The open one is marked
+   with the organiser's red pen, like a word circled on a notice. */
 .toolbar-buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.3rem;
-  padding: 0.25rem;
-  border-radius: 0.75rem;
-  background: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 2px 8px rgba(31, 43, 28, 0.15);
+  gap: 0.1rem;
+  padding: 0.25rem 0.35rem;
+  border-radius: var(--cut-m);
+  background-color: var(--paper);
+  background-image: var(--grain);
+  box-shadow: var(--shadow-s);
 }
 
 .toolbar-button {
-  padding: 0.4rem 0.85rem;
+  position: relative;
+  padding: 0.4rem 0.75rem 0.45rem;
   border: none;
-  border-radius: 0.55rem;
+  border-radius: var(--cut-s);
   background: transparent;
   color: var(--ink);
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   font-weight: 600;
   cursor: pointer;
 }
 
 .toolbar-button:hover {
-  background: var(--surface-soft);
+  background: var(--paper-deep);
 }
 
 .toolbar-button.active {
-  background: var(--forest);
-  color: var(--on-dark);
+  color: var(--ink-strong);
+}
+
+.toolbar-button.active::after {
+  content: '';
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0.08rem;
+  height: 0.4rem;
+  background: var(--squiggle) left center / 1.9rem 0.4rem repeat-x;
 }
 
 .toolbar-drawer {
@@ -47,35 +60,37 @@
   flex-direction: column;
   width: min(26rem, calc(100vw - 1.5rem));
   max-height: 72vh;
-  border-radius: 0.8rem;
-  background: #fbfcf7; /* opaque, like the panel */
-  box-shadow: 0 4px 18px rgba(31, 43, 28, 0.22);
+  border-radius: var(--cut-l);
+  background-color: var(--paper); /* opaque, like the panel */
+  background-image: var(--grain);
+  box-shadow: var(--shadow-m);
 }
 
 .drawer-body {
   overflow-y: auto;
-  padding: 0.9rem;
+  padding: 1rem 1.05rem 1.1rem;
 }
 
 /* The drawer stays open while the map is used; this is the way to close it. */
 .drawer-close {
   position: absolute;
-  top: 0.45rem;
-  right: 0.45rem;
+  top: 0.5rem;
+  right: 0.5rem;
   z-index: 1;
   width: 2rem;
   height: 2rem;
   border: none;
-  border-radius: 0.5rem;
-  background: var(--surface-soft);
+  border-radius: 50% 46% 52% 48%;
+  background: transparent;
   color: var(--ink-soft);
-  font-size: 1.2rem;
+  font-size: 1.35rem;
   line-height: 1;
   cursor: pointer;
 }
 
 .drawer-close:hover {
-  background: #e1e8d4;
+  background: var(--paper-deep);
+  color: var(--ink-strong);
 }
 
 .toolbar-drawer.drawer-saves {
@@ -84,8 +99,16 @@
 
 /* The way back to the main menu sits apart from the drawers. */
 .toolbar-menu {
-  margin-left: 0.2rem;
-  border-left: 1px solid rgba(31, 43, 28, 0.15);
-  border-radius: 0 0.55rem 0.55rem 0;
+  margin-left: 0.3rem;
   color: var(--ink-soft);
+  font-weight: 500;
+}
+
+.toolbar-menu::before {
+  content: '';
+  position: absolute;
+  left: -0.2rem;
+  top: 0.45rem;
+  bottom: 0.45rem;
+  border-left: 1px dashed var(--rule);
 }

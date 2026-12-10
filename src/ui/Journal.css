@@ -3,35 +3,46 @@
 
 .journal .drawer-title {
   margin: 0 2.4rem 0.6rem 0;
-  font-size: 1.05rem;
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
   color: var(--ink-strong);
 }
 
 .journal-tabs {
   display: flex;
-  gap: 0.3rem;
-  margin-bottom: 0.7rem;
-  padding: 0.2rem;
-  border-radius: 0.6rem;
-  background: var(--surface-soft);
+  gap: 0.2rem;
+  margin-bottom: 0.8rem;
 }
 
 .journal-tab {
+  position: relative;
   flex: 1;
-  padding: 0.35rem 0.6rem;
+  padding: 0.35rem 0.6rem 0.5rem;
   border: none;
-  border-radius: 0.45rem;
+  border-radius: var(--cut-s);
   background: transparent;
   color: var(--ink-soft);
   font-weight: 600;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   cursor: pointer;
 }
 
+.journal-tab:hover {
+  background: var(--paper-deep);
+}
+
 .journal-tab.active {
-  background: var(--surface);
   color: var(--ink-strong);
-  box-shadow: var(--shadow-s);
+}
+
+.journal-tab.active::after {
+  content: '';
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: -0.1rem;
+  height: 0.42rem;
+  background: var(--squiggle) center / 2rem 0.42rem repeat-x;
 }
 
 .journal-intro,
@@ -43,11 +54,10 @@
 
 .journal-count {
   margin: 0 0 0.6rem;
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--primary);
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--ink-soft);
 }
 
 .journal-species,
@@ -65,14 +75,15 @@
   gap: 0.7rem;
   align-items: center;
   padding: 0.5rem 0.6rem;
-  border: 1px solid #e3e8da;
-  border-radius: 0.7rem;
-  background: #f6f7f2;
+  border: 1px dashed var(--rule);
+  border-radius: var(--cut-m);
+  background: transparent;
 }
 
 .species-card.found {
-  border-color: #cfe0c3;
-  background: var(--surface);
+  border: none;
+  background: #f8f9f0;
+  box-shadow: inset 0 0 0 1px var(--rule), 0 2px 0 var(--paper-edge);
 }
 
 .species-thumb {
@@ -82,7 +93,8 @@
 
 .species-text strong {
   display: block;
-  font-size: 0.9rem;
+  font-family: var(--font-serif);
+  font-size: 1rem;
   color: var(--ink-strong);
 }
 
@@ -112,10 +124,10 @@
 }
 
 .person-card {
-  padding: 0.6rem 0.7rem;
-  border: 1px solid #e3e8da;
-  border-radius: 0.7rem;
-  background: var(--surface);
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--cut-m);
+  background: #f8f9f0;
+  box-shadow: inset 0 0 0 1px var(--rule), 0 2px 0 var(--paper-edge);
 }
 
 .person-head {
@@ -127,14 +139,18 @@
 
 .person-head strong {
   display: block;
+  font-family: var(--font-serif);
+  font-size: 1rem;
   color: var(--ink-strong);
 }
 
 .person-note {
-  margin: 0.35rem 0 0;
-  padding-left: 0.6rem;
-  border-left: 3px solid var(--primary-soft);
-  font-size: 0.82rem;
+  margin: 0.4rem 0 0;
+  padding-left: 0.7rem;
+  border-left: 2px solid var(--primary-soft);
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  font-style: italic;
   line-height: 1.45;
 }
 
@@ -142,7 +158,8 @@
   flex: none;
 }
 
-/* A resident's postcard: bottom left, never pausing the game. */
+/* A resident's postcard: bottom left, never pausing the game. Warm card
+   stock with a dashed stamp box in the corner, tilted as if just posted. */
 .story-card {
   animation: rise-in 320ms var(--ease-out) both;
   position: absolute;
@@ -150,23 +167,44 @@
   bottom: 1rem;
   z-index: 4;
   display: flex;
-  gap: 0.75rem;
+  gap: 0.8rem;
   align-items: flex-start;
-  max-width: 25rem;
-  padding: 0.75rem 0.9rem;
-  border-radius: 0.9rem 0.9rem 0.9rem 0.3rem;
-  background: #fffaf0;
+  max-width: 26rem;
+  padding: 0.85rem 1rem 0.9rem;
+  border-radius: var(--cut-m);
+  background-color: #f7f0dc;
+  background-image: var(--grain);
   color: var(--ink);
-  box-shadow: var(--shadow-m);
-  border: 1px solid #efe3c8;
+  box-shadow: 0 4px 0 #d6c9a2, 0 12px 26px rgba(29, 49, 39, 0.2);
+  rotate: 0.7deg;
+}
+
+.story-card::after {
+  content: '';
+  position: absolute;
+  top: 0.6rem;
+  right: 0.7rem;
+  width: 1.7rem;
+  height: 2rem;
+  border: 1.5px dashed rgba(192, 57, 43, 0.55);
+  border-radius: 0.15rem;
+  pointer-events: none;
+}
+
+:root[data-motion='reduced'] .story-card {
+  rotate: none;
+}
+
+.story-body {
+  padding-right: 1.8rem;
 }
 
 .story-body strong {
   display: block;
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: #8a5a2a;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-style: italic;
+  color: #7a4f24;
 }
 
 .story-where {
@@ -176,8 +214,9 @@
 }
 
 .story-body p {
-  margin: 0.35rem 0 0.5rem;
-  font-size: 0.88rem;
+  margin: 0.4rem 0 0.6rem;
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
   line-height: 1.45;
 }
 
@@ -188,15 +227,15 @@
 }
 
 .story-actions button {
-  padding: 0.3rem 0.7rem;
-  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--cut-s);
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
 }
 
 .story-show {
-  border: 1px solid #d8c9a6;
+  border: 1px solid #cdbb8c;
   background: transparent;
   color: var(--ink);
 }
@@ -219,9 +258,10 @@
   align-items: center;
   gap: 0.6rem;
   max-width: calc(100% - 2rem);
-  padding: 0.3rem 0.5rem 0.3rem 0.4rem;
-  border-radius: 1rem;
-  background: var(--surface);
+  padding: 0.35rem 0.5rem 0.35rem 0.45rem;
+  border-radius: var(--cut-m);
+  background-color: var(--paper);
+  background-image: var(--grain);
   box-shadow: var(--shadow-m);
   font-size: 0.85rem;
 }
@@ -242,9 +282,9 @@
 }
 
 .wildlife-note-open {
-  padding: 0.3rem 0.7rem;
+  padding: 0.3rem 0.75rem;
   border: none;
-  border-radius: 999px;
+  border-radius: var(--cut-s);
   background: var(--primary);
   color: #fff;
   font-size: 0.8rem;

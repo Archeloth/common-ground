@@ -4,8 +4,8 @@
 }
 
 .town-title {
-  margin: 0;
-  font-size: 1rem;
+  margin: 0 2.4rem 0 0;
+  font-size: 1.3rem;
 }
 
 .town-stats {
@@ -16,23 +16,25 @@
 }
 
 .town-stat {
-  padding: 0.45rem 0.55rem;
-  border-radius: 0.6rem;
-  background: var(--surface-soft);
+  padding: 0.5rem 0.6rem;
+  border-radius: var(--cut-m);
+  background: var(--paper-deep);
 }
 
 .town-stat dt {
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  font-style: italic;
   color: var(--ink-soft);
 }
 
 .town-stat dd {
   margin: 0.1rem 0 0;
-  font-size: 1.05rem;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
   font-weight: 700;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--ink-strong);
 }
 
 .town-stat-note {
@@ -58,11 +60,17 @@
   background: #dfeedb;
 }
 
+.town-section {
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--rule);
+}
+
 .town-section h4 {
   margin: 0 0 0.4rem;
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-style: italic;
+  font-weight: 400;
   color: var(--ink-soft);
 }
 
@@ -87,8 +95,9 @@
   width: 100%;
   padding: 0.35rem 0.5rem;
   border: none;
-  border-radius: 0.45rem;
+  border-radius: var(--cut-s);
   background: transparent;
+  color: var(--ink);
   font-size: 0.84rem;
   text-align: left;
   cursor: pointer;
@@ -99,7 +108,9 @@
 }
 
 .town-rank-name {
-  font-weight: 600;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-weight: 700;
 }
 
 .town-rank-weak {

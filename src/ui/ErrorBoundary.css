@@ -9,9 +9,9 @@
 .crash-card {
   width: min(26rem, 100%);
   padding: 1.6rem;
-  border-radius: var(--radius-l);
-  background: #fbfcf7;
-  box-shadow: var(--shadow-m);
+  border-radius: var(--cut-l);
+  background: #f1f3e6;
+  box-shadow: 0 4px 0 #b7c3a2, 0 12px 28px rgba(29, 49, 39, 0.18);
   text-align: center;
 }
 
@@ -39,8 +39,8 @@
 .crash-actions button {
   padding: 0.65rem 1rem;
   border: 1px solid rgba(31, 43, 28, 0.15);
-  border-radius: 999px;
-  background: #fff;
+  border-radius: 0.55rem 0.42rem 0.6rem 0.47rem / 0.47rem 0.6rem 0.42rem 0.55rem;
+  background: #e4e9d4;
   font-size: 0.95rem;
   font-weight: 700;
   cursor: pointer;

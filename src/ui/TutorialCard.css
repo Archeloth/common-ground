@@ -1,3 +1,5 @@
+/* The tutorial: a note from the previous organiser, taped to the board in
+   the corner. Pine card stock so it stands apart from the paper panels. */
 .tutorial-card {
   animation: rise-in 320ms var(--ease-out) both;
   position: absolute;
@@ -6,42 +8,55 @@
   z-index: 4;
   display: flex;
   align-items: center;
-  gap: 0.9rem;
-  max-width: 27rem;
-  padding: 0.6rem 1rem;
-  border-radius: 0.75rem;
-  background: #2d6a3f;
-  color: #fff;
-  font-size: 0.86rem;
-  box-shadow: 0 3px 12px rgba(20, 50, 28, 0.4);
+  gap: 1rem;
+  max-width: 28rem;
+  padding: 0.8rem 1rem 0.85rem 1.1rem;
+  border-radius: var(--cut-m);
+  background-color: var(--forest);
+  background-image: var(--grain);
+  color: var(--on-dark);
+  font-size: 0.88rem;
+  box-shadow: 0 4px 0 #1b2b20, 0 12px 26px rgba(29, 49, 39, 0.3);
+}
+
+.tutorial-card::before {
+  content: '';
+  position: absolute;
+  top: -0.45rem;
+  left: 1.4rem;
+  width: 3rem;
+  height: 0.9rem;
+  background: rgba(232, 222, 178, 0.8);
+  transform: rotate(-5deg);
+  clip-path: polygon(3% 0, 100% 6%, 97% 100%, 0 92%);
 }
 
 .tutorial-card-body strong {
   display: block;
   margin-bottom: 0.2rem;
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  opacity: 0.9;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-style: italic;
 }
 
 .tutorial-card-body p {
   margin: 0;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 .tutorial-card-button {
   flex-shrink: 0;
-  padding: 0.3rem 0.8rem;
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 0.5rem;
-  background: transparent;
-  color: #fff;
-  font-size: 0.8rem;
-  font-weight: 600;
+  padding: 0.35rem 0.9rem;
+  border: none;
+  border-radius: var(--cut-s);
+  background: var(--paper);
+  color: var(--ink-strong);
+  font-size: 0.84rem;
+  font-weight: 700;
   cursor: pointer;
+  box-shadow: 0 2px 0 #1b2b20;
 }
 
 .tutorial-card-button:hover {
-  background: rgba(255, 255, 255, 0.15);
+  background: #ffffff;
 }

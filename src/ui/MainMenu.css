@@ -4,12 +4,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1.5rem 1rem;
+  padding: 2.5rem 1rem;
   overflow: hidden;
-  background: #ccd6b8;
+  background-color: #ccd6b8;
+  background-image: var(--grain);
 }
 
-/* A quiet echo of the town map behind the card: soft blobs and a river. */
+/* Behind the notice: a quiet piece of the town map. Islands with their
+   darker bases and a river, drawn the same way as the districts in game. */
 .menu-backdrop {
   position: absolute;
   inset: 0;
@@ -18,61 +20,111 @@
 
 .menu-blob {
   position: absolute;
-  width: 15rem;
-  height: 9rem;
-  border-radius: 48% 52% 45% 55% / 55% 45% 55% 45%;
-  box-shadow: 0 6px 0 rgba(31, 43, 28, 0.18);
-  opacity: 0.75;
-  animation: menu-float 9s ease-in-out infinite;
+  width: 16rem;
+  height: 9.5rem;
+  border-radius: 58% 42% 51% 49% / 46% 57% 43% 54%;
+  animation: menu-float 11s ease-in-out infinite;
 }
 
-.menu-blob.b1 { left: 6%; top: 8%; background: #a8bd84; }
-.menu-blob.b2 { right: 8%; top: 12%; background: #c98f6b; animation-delay: -2s; }
-.menu-blob.b3 { left: 12%; bottom: 10%; background: #6fb2a6; animation-delay: -4s; }
-.menu-blob.b4 { right: 14%; bottom: 8%; background: #c6bd6d; animation-delay: -6s; }
-.menu-blob.b5 { left: 42%; top: 2%; width: 11rem; height: 7rem; background: #9aaab3; animation-delay: -3s; }
+.menu-blob.b1 { left: 5%; top: 7%; background: #a8bd84; box-shadow: 0 0.6rem 0 #869c63; }
+.menu-blob.b2 { right: 7%; top: 10%; width: 14rem; background: #c98f6b; box-shadow: 0 0.6rem 0 #a56f4e; border-radius: 44% 56% 62% 38% / 52% 41% 59% 48%; animation-delay: -2s; }
+.menu-blob.b3 { left: 10%; bottom: 9%; background: #6fb2a6; box-shadow: 0 0.6rem 0 #508f84; border-radius: 51% 49% 38% 62% / 60% 44% 56% 40%; animation-delay: -4s; }
+.menu-blob.b4 { right: 12%; bottom: 7%; width: 18rem; background: #c6bd6d; box-shadow: 0 0.6rem 0 #a39a4f; border-radius: 62% 38% 55% 45% / 43% 58% 42% 57%; animation-delay: -6s; }
+.menu-blob.b5 { left: 38%; top: 1%; width: 11rem; height: 6.5rem; background: #9aaab3; box-shadow: 0 0.5rem 0 #7a8a93; animation-delay: -3s; }
+.menu-blob.b6 { left: 30%; bottom: -2.5rem; width: 12rem; height: 7rem; background: #8fae74; box-shadow: 0 0.5rem 0 #6f8e55; border-radius: 40% 60% 47% 53% / 55% 48% 52% 45%; animation-delay: -8s; }
 
 .menu-river {
   position: absolute;
   left: -5%;
   right: -5%;
-  top: 52%;
+  top: 50%;
   height: 4.5rem;
-  border-radius: 999px;
+  border-radius: 46% 54% 52% 48% / 60% 40% 62% 38%;
   background: #7fa3c4;
-  box-shadow: 0 0 0 0.4rem #a7b98e;
-  transform: rotate(-2deg);
-  opacity: 0.7;
+  box-shadow: 0 0 0 0.45rem #a7b98e;
+  transform: rotate(-3deg);
 }
 
 @keyframes menu-float {
   0%,
   100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+  50% { transform: translateY(-6px); }
 }
 
 :root[data-motion='reduced'] .menu-blob {
   animation: none;
 }
 
+/* The notice itself: a sheet taped to the board, set a touch askew. */
 .menu-card {
   position: relative;
-  width: min(26rem, 100%);
-  padding: 1.6rem 1.6rem 1.2rem;
-  border-radius: 1.2rem;
-  background: rgba(251, 252, 247, 0.96);
-  box-shadow: 0 14px 40px rgba(31, 43, 28, 0.28);
+  width: min(27rem, 100%);
+  padding: 2rem 2rem 1.3rem;
+  border-radius: var(--cut-l);
+  background-color: var(--paper);
+  background-image: var(--grain);
+  box-shadow: 0 6px 0 var(--paper-edge), 0 22px 48px rgba(29, 49, 39, 0.3);
+  transform: rotate(-0.8deg);
 }
 
+.menu-card::before,
+.menu-card::after {
+  content: '';
+  position: absolute;
+  top: -0.6rem;
+  width: 4.4rem;
+  height: 1.2rem;
+  background: rgba(232, 222, 178, 0.82);
+  box-shadow: 0 1px 1px rgba(29, 49, 39, 0.12);
+  clip-path: polygon(3% 0, 100% 7%, 97% 100%, 0 91%);
+}
+
+.menu-card::before {
+  left: 1.6rem;
+  transform: rotate(-6deg);
+}
+
+.menu-card::after {
+  right: 1.6rem;
+  transform: rotate(5deg);
+}
+
+/* The wide town picker lies straight, so the cards line up. */
+.menu-card.wide {
+  transform: none;
+}
+
+:root[data-motion='reduced'] .menu-card {
+  transform: none;
+}
+
+/* The name, hand-lettered large and underlined in the organiser's red pen. */
 .menu-title {
+  position: relative;
+  display: inline-block;
   margin: 0;
-  font-size: 2rem;
-  letter-spacing: -0.01em;
+  font-size: clamp(2.3rem, 7vw, 2.9rem);
+  font-style: italic;
+  line-height: 1.05;
   color: var(--ink-strong);
 }
 
+.menu-title::after {
+  content: '';
+  position: absolute;
+  left: 0.15rem;
+  right: 0.2rem;
+  bottom: -0.55rem;
+  height: 0.6rem;
+  background: var(--squiggle) left center / 3.2rem 0.6rem repeat-x;
+}
+
 .menu-tagline {
-  margin: 0.3rem 0 1.2rem;
+  margin: 1rem 0 1.5rem;
+  max-width: 26em;
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  line-height: 1.45;
   color: var(--ink-soft);
 }
 
@@ -83,10 +135,10 @@
   gap: 0.6rem;
   margin: 0 0 0.9rem;
   padding: 0.5rem 0.75rem;
-  border-radius: 0.6rem;
+  border-radius: var(--cut-s);
   background: var(--warn-soft);
   color: #6b2a10;
-  font-size: 0.85rem;
+  font-size: 0.86rem;
 }
 
 .menu-notice button {
@@ -96,41 +148,63 @@
   cursor: pointer;
 }
 
+/* One clear way in (Continue, or New game on a first visit), then the rest
+   as a plain list on pencil lines. */
 .menu-actions {
   display: grid;
-  gap: 0.5rem;
 }
 
 .menu-button {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.1rem;
-  padding: 0.75rem 1rem;
-  border: 1px solid rgba(31, 43, 28, 0.15);
-  border-radius: 0.75rem;
-  background: #fff;
+  gap: 0.05rem;
+  padding: 0.65rem 0.2rem;
+  border: none;
+  border-bottom: 1px dashed var(--rule);
+  border-radius: 0;
+  background: transparent;
   color: var(--ink-strong);
-  font-size: 1rem;
+  font-size: 1.05rem;
   font-weight: 600;
   text-align: left;
   cursor: pointer;
 }
 
-.menu-button:hover:not(:disabled) {
-  background: var(--surface-soft);
+.menu-button:last-child {
+  border-bottom: none;
+}
+
+.menu-button > span {
+  position: relative;
+}
+
+.menu-button:hover:not(:disabled) > span::after,
+.menu-button:focus-visible > span::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.25rem;
+  height: 0.4rem;
+  background: var(--squiggle) left center / 1.9rem 0.4rem repeat-x;
 }
 
 .menu-button small {
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 500;
   color: var(--ink-soft);
 }
 
 .menu-button.primary {
-  border-color: var(--primary);
+  margin-bottom: 0.5rem;
+  padding: 0.8rem 1.1rem 0.85rem;
+  border: none;
+  border-radius: var(--cut-m);
   background: var(--primary);
   color: #fff;
+  font-size: 1.15rem;
+  box-shadow: 0 4px 0 var(--primary-strong);
 }
 
 .menu-button.primary small {
@@ -141,14 +215,54 @@
   background: var(--primary-strong);
 }
 
+.menu-button.primary:hover:not(:disabled) > span::after,
+.menu-button.primary:focus-visible > span::after {
+  display: none;
+}
+
+.menu-button.primary:not(:disabled):active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--primary-strong);
+}
+
 .menu-button:disabled {
   opacity: 0.55;
   cursor: progress;
 }
 
+/* A saying from the noticeboard, one per visit. */
+.menu-saying {
+  margin: 1.3rem 0 0;
+  padding: 0.75rem 0 0;
+  border-top: 1px dashed var(--rule);
+}
+
+.menu-saying blockquote {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.menu-saying blockquote::before {
+  content: '\201C';
+  margin-right: 0.1rem;
+  color: var(--marker);
+  font-weight: 700;
+}
+
+.menu-saying blockquote::after {
+  content: '\201D';
+  margin-left: 0.05rem;
+  color: var(--marker);
+  font-weight: 700;
+}
+
 .menu-panel h2 {
-  margin: 0 0 0.7rem;
-  font-size: 1.1rem;
+  margin: 1.4rem 0 0.7rem;
+  font-size: 1.3rem;
 }
 
 .menu-slots {
@@ -166,15 +280,21 @@
   gap: 0.6rem;
   width: 100%;
   padding: 0.6rem 0.8rem;
-  border: 1px solid rgba(31, 43, 28, 0.15);
-  border-radius: 0.6rem;
-  background: #fff;
+  border: none;
+  border-radius: var(--cut-s);
+  background: var(--paper-deep);
+  color: var(--ink-strong);
+  font: inherit;
   text-align: left;
   cursor: pointer;
 }
 
+.menu-slot strong {
+  font-family: var(--font-serif);
+}
+
 .menu-slot:hover:not(:disabled) {
-  background: var(--surface-soft);
+  background: #d8dfc4;
 }
 
 .menu-slot:disabled {
@@ -206,8 +326,8 @@
 }
 
 .menu-about {
-  margin: 1.2rem 0 0;
-  font-size: 0.74rem;
+  margin: 1.1rem 0 0;
+  font-size: 0.76rem;
   color: var(--ink-faint);
 }
 
@@ -215,16 +335,15 @@
 .settings fieldset {
   margin: 0 0 0.8rem;
   padding: 0.6rem 0.8rem 0.4rem;
-  border: 1px solid rgba(31, 43, 28, 0.15);
-  border-radius: 0.7rem;
+  border: 1px dashed var(--rule);
+  border-radius: var(--cut-m);
 }
 
 .settings legend {
   padding: 0 0.3rem;
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-style: italic;
   color: var(--ink-soft);
 }
 
@@ -298,8 +417,8 @@
   align-items: center;
   gap: 0.45rem;
   padding: 0.35rem 0.6rem;
-  border: 1px solid rgba(31, 43, 28, 0.18);
-  border-radius: 0.6rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--cut-s);
   cursor: pointer;
 }
 
@@ -381,9 +500,10 @@
   gap: 0.3rem;
   width: 100%;
   padding: 0.6rem 0.7rem 0.75rem;
-  border: 1px solid rgba(31, 43, 28, 0.15);
-  border-radius: 0.8rem;
-  background: #fff;
+  border: none;
+  border-radius: var(--cut-m);
+  background: #f8f9f0;
+  box-shadow: inset 0 0 0 1px var(--rule), 0 3px 0 var(--paper-edge);
   color: inherit;
   font: inherit;
   text-align: left;
@@ -391,11 +511,11 @@
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
+/* Picking a town lifts its card off the board, like a postcard. */
 button.menu-town:hover,
 button.menu-town:focus-visible {
-  border-color: var(--primary);
-  box-shadow: 0 6px 18px rgba(31, 43, 28, 0.16);
-  transform: translateY(-2px);
+  box-shadow: inset 0 0 0 1px var(--rule), 0 6px 0 var(--paper-edge), 0 14px 24px rgba(29, 49, 39, 0.16);
+  transform: translateY(-3px) rotate(-0.6deg);
 }
 
 .town-preview {
@@ -403,7 +523,7 @@ button.menu-town:focus-visible {
   width: 100%;
   aspect-ratio: 16 / 10;
   margin-bottom: 0.2rem;
-  border-radius: 0.55rem;
+  border-radius: var(--cut-s);
   background: #dfe6cf;
 }
 
@@ -415,13 +535,26 @@ button.menu-town:focus-visible {
   gap: 0.1rem 0.6rem;
 }
 
-.menu-town-head small,
+.menu-town-head strong {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: var(--ink-strong);
+}
+
+.menu-town-head small {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
 .menu-town-blurb {
   color: var(--ink-soft);
 }
 
 .menu-town-tagline {
-  font-size: 0.95rem;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.35;
 }
 
 .menu-town-blurb {
@@ -438,8 +571,8 @@ button.menu-town:focus-visible {
 
 .menu-town-tags span {
   padding: 0.05rem 0.5rem;
-  border-radius: 999px;
-  background: var(--surface-soft);
+  border-radius: var(--cut-s);
+  background: var(--paper-deep);
   font-size: 0.75rem;
 }
 

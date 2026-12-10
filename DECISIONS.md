@@ -553,3 +553,32 @@ content pipeline still asks for). Only English Wikipedia article URLs pass
 validation. All 45 links were checked against the Wikipedia API on 17 Nov 2026:
 each one resolves directly, with no redirects. Links open in a new tab; the
 game still sends nothing anywhere.
+
+## 10 Dec 2026 - The interface as cut paper on a noticeboard
+
+**The interface belongs to the map's world.** The panels had been white glass
+cards with soft grey shadows, the default look of a web app, so they read as
+something separate from the hand-drawn town. Now every panel is a piece of
+paper pinned over the board. The corners are cut unevenly (`--cut-s/m/l`),
+there is a faint grain (an SVG noise data URI), and each sheet sits on a
+solid darker base (`--paper-edge`), the same way every district island sits on
+its own darker underside. The top bar and help line are the board's dark pine
+frame, with the map inset into it. Nothing is downloaded: grain, squiggle,
+tick and ring are all inline SVG in `index.css`.
+
+**Two system typefaces, two voices.** A book serif (Iowan, Palatino, then
+Pagella or Palladio) for the town's own words: titles, names, numbers,
+residents' notes and the lexicon, which now reads like a small booklet. A
+humanist sans (Seravek, Gill Sans Nova, Candara) for controls. The tracked
+all-caps section labels became italic serif in sentence case.
+
+**Red means "the organiser marked this", and nothing else.** `--marker` is the
+only loud colour in the interface. It is used for the active tab's wavy
+underline, ticked goals, the open lexicon page, the chapter-complete stamp and
+the game's name. Ordinary actions keep the region's `--primary` green, so the
+red never competes with a button.
+
+**One saying per visit on the main menu.** It is a short line about doing
+things together (the commons, mutual aid, co-ops, tool libraries), with a
+plain-words gloss where the idea has a name. It is educational in passing,
+never a lecture.

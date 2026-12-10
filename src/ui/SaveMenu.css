@@ -11,13 +11,13 @@
 }
 
 .save-autosave {
-  padding-bottom: 0.4rem;
-  border-bottom: 1px solid rgba(31, 43, 28, 0.1);
+  padding-bottom: 0.45rem;
+  border-bottom: 1px dashed var(--rule);
 }
 
 .save-slot-label {
-  font-size: 0.8rem;
-  color: #3f4c38;
+  font-size: 0.84rem;
+  color: var(--ink);
 }
 
 .save-slot-actions {
@@ -28,21 +28,22 @@
 .save-action {
   min-height: 2rem;
   padding: 0.25rem 0.6rem;
-  border: 1px solid rgba(31, 43, 28, 0.18);
-  border-radius: 0.5rem;
-  background: var(--surface-soft);
+  border: none;
+  border-radius: var(--cut-s);
+  background: var(--paper-deep);
   color: var(--ink);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   cursor: pointer;
+  box-shadow: 0 2px 0 var(--paper-edge);
 }
 
 .save-action:hover {
-  background: #dce5cf;
+  background: #d8dfc4;
 }
 
 .save-action-danger {
-  border-color: #b98a7a;
   background: #f5e8e2;
+  box-shadow: 0 2px 0 #d9b4a6;
   color: #7a2e12;
 }
 

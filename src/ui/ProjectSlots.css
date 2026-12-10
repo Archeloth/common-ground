@@ -12,33 +12,40 @@
   list-style: none;
 }
 
+/* A running project: a slip in the district's folder. */
 .slot-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.6rem;
-  padding: 0.5rem 0.7rem;
-  border-radius: 0.6rem;
-  background: var(--surface-soft);
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--cut-m);
+  background: var(--paper-deep);
 }
 
 .slot-name {
-  font-size: 0.88rem;
-  font-weight: 600;
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ink-strong);
 }
 
 .slot-remove {
-  padding: 0.35rem 0.7rem;
+  padding: 0.3rem 0.6rem;
   border: none;
-  border-radius: 0.5rem;
-  background: #e3ddd3;
-  color: #5a4a34;
-  font-size: 0.78rem;
+  border-radius: var(--cut-s);
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
   cursor: pointer;
 }
 
 .slot-remove:hover {
-  background: #d8cfbf;
+  color: var(--warn);
+  background: var(--warn-soft);
 }
 
 .project-picker {
@@ -48,23 +55,23 @@
 }
 
 .project-picker-title {
-  margin: 0;
-  font-size: 0.74rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  margin: 0.2rem 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.92rem;
   color: var(--ink-soft);
 }
 
+/* A project you could start: an index card on the district's file. */
 .project-option {
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: start;
-  gap: 0.6rem;
-  padding: 0.65rem 0.7rem;
-  border: 1px solid #dfe7d4;
-  border-radius: var(--radius-m);
-  background: #fafcf4;
-  animation: rise-in 260ms var(--ease-out) both;
+  gap: 0.7rem;
+  padding: 0.75rem 0.75rem 0.8rem;
+  border-radius: var(--cut-m);
+  background-color: #f8f9f0;
+  box-shadow: inset 0 0 0 1px var(--rule), 0 2px 0 var(--paper-edge);
 }
 
 .project-option.disabled {
@@ -73,8 +80,11 @@
 
 .project-name {
   display: block;
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink-strong);
 }
 
 .project-meta {
@@ -92,10 +102,13 @@
 
 .project-explain {
   display: -webkit-box;
-  margin-top: 0.3rem;
+  margin-top: 0.4rem;
   overflow: hidden;
-  font-size: 0.76rem;
-  color: var(--ink-faint);
+  font-family: var(--font-serif);
+  font-size: 0.86rem;
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--ink-soft);
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   line-clamp: 2;
@@ -109,24 +122,29 @@
 }
 
 .project-start {
-  min-height: 2.5rem;
-  padding: 0.4rem 1rem;
+  min-height: 2.4rem;
+  padding: 0.4rem 1.05rem;
   border: none;
-  border-radius: 999px;
+  border-radius: var(--cut-s);
   background: var(--primary);
   color: #fff;
-  font-size: 0.84rem;
+  font-size: 0.88rem;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 2px 0 var(--primary-strong);
+  box-shadow: 0 3px 0 var(--primary-strong);
 }
 
 .project-start:hover:not(:disabled) {
-  background: #4d7f43;
+  background: var(--primary-strong);
+}
+
+.project-start:not(:disabled):active {
+  box-shadow: 0 1px 0 var(--primary-strong);
+  transform: translateY(2px);
 }
 
 .project-start:disabled {
-  background: #c7cfbb;
+  background: var(--paper-deep);
   color: var(--ink-faint);
   cursor: not-allowed;
 }
@@ -178,9 +196,10 @@
 }
 
 .slot-renew {
-  padding: 0.35rem 0.7rem;
+  padding: 0.35rem 0.75rem;
   border: none;
-  border-radius: 0.5rem;
+  border-radius: var(--cut-s);
+  box-shadow: 0 2px 0 var(--primary-strong);
   background: var(--primary);
   color: #fff;
   font-size: 0.78rem;
@@ -197,10 +216,10 @@
 .project-emoji {
   display: grid;
   place-items: center;
-  width: 2.3rem;
-  height: 2.3rem;
-  border-radius: 0.7rem;
-  background: var(--surface-soft);
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 48% 52% 45% 55% / 55% 45% 55% 45%;
+  background: var(--paper-deep);
   font-size: 1.3rem;
 }
 
@@ -213,8 +232,8 @@
 
 .pill {
   padding: 0.05rem 0.45rem;
-  border-radius: 999px;
-  background: var(--surface-soft);
+  border-radius: var(--cut-s);
+  background: var(--paper-deep);
   color: var(--ink-soft);
   font-size: 0.72rem;
   font-weight: 600;
@@ -246,14 +265,12 @@
 }
 
 .project-start:disabled {
-  background: #b9c2b1;
-  box-shadow: none;
-  cursor: not-allowed;
+  box-shadow: inset 0 0 0 1px var(--rule);
 }
 
 /* Construction time: a slot being built, with its progress. */
 .slot-row.building {
-  background: #f3eee2;
+  background: var(--sun-soft);
 }
 
 .slot-progress {

@@ -293,6 +293,15 @@ const MESSAGES: Record<string, string> = {
   'menu.credits': 'Credits',
   'menu.loadingSaves': 'Opening your saves...',
   'menu.feedback': 'Feedback and bug reports',
+  // Sayings on the main menu, one per visit: small ideas about doing things
+  // together, each with a plain-words gloss where the idea has a name.
+  'menu.sayingsLabel': 'A saying from the noticeboard',
+  'menu.saying.1': 'Many hands make light work.',
+  'menu.saying.2': 'A commons is something we look after together, so that it can look after all of us.',
+  'menu.saying.3': 'Mutual aid: neighbours helping neighbours, as equals rather than as charity.',
+  'menu.saying.4': 'Shared tools, shared harvest. A tool library lends what each home would only use twice a year.',
+  'menu.saying.5': 'A co-op belongs to the people it serves: one member, one vote.',
+  'menu.saying.6': 'Nobody builds a town alone.',
   'credits.game': 'Common Ground is a free, open-source game under the MIT licence, made with care.',
   'credits.music': 'Music:',
   'credits.musicAuthor': 'the author credited at its source (to be confirmed)',

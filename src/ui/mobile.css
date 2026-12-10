@@ -17,6 +17,8 @@
   .topbar-clock {
     flex: 1 1 100%;
     justify-content: space-between;
+    padding-left: 0;
+    border-left: none;
   }
 
   .speed-segment {
@@ -67,6 +69,20 @@
     margin-left: 0;
   }
 
+  .toolbar-menu::before {
+    display: none;
+  }
+
+  /* No tilt on a phone: the note spans the screen. */
+  .goal-tracker {
+    transform: none;
+  }
+
+  .menu-card {
+    transform: none;
+    padding: 1.6rem 1.3rem 1.1rem;
+  }
+
   .toolbar-drawer,
   .toolbar-drawer.drawer-saves {
     width: 100%;
@@ -90,10 +106,10 @@
     width: auto;
     max-height: 60vh;
     padding-top: 1.3rem;
-    border-radius: var(--radius-l);
+    border-radius: var(--cut-l);
     z-index: 7;
-    background: #fbfcf7; /* opaque: the busy map must not show through text */
-    box-shadow: 0 -4px 24px rgba(31, 43, 28, 0.22);
+    background-color: var(--paper); /* opaque: the busy map must not show through text */
+    box-shadow: 0 -2px 0 var(--paper-edge), 0 -8px 24px rgba(29, 49, 39, 0.22);
     animation: rise-in 280ms var(--ease-out) both;
   }
 
@@ -105,7 +121,7 @@
     width: 2.6rem;
     height: 0.3rem;
     border-radius: 999px;
-    background: rgba(31, 43, 28, 0.2);
+    background: var(--rule);
     transform: translateX(-50%);
   }
 

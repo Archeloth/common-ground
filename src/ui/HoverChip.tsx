@@ -24,36 +24,44 @@ export default function HoverChip({ neighborhood, state }: { neighborhood: Neigh
   const weakest = shown.reduce((a, b) => (needs[a] <= needs[b] ? a : b))
   const lapsed = expiredSlots(state, neighborhood.id).length
 
+  // Laid out as a plant label: who the district is on the left, its six needs
+  // as a little row of bars on the right, each with its icon underneath.
   return (
     <div className="neighborhood-chip" role="status">
-      <strong>{neighborhood.name}</strong>
-      <span>
-        {t('chip.subtitle', {
-          kind: kindById(kinds, neighborhood.kind).name,
-          residents: neighborhood.residents.toLocaleString('en-GB'),
-        })}
-      </span>
-      <span className="chip-stats">
-        <span className={`tier-dot tier-${tier}`} aria-hidden="true" />
-        {t('chip.satisfaction', { value: Math.round(satisfaction), tier: t(`tier.${tier}`) })}
-        <span className="chip-sep">·</span>
-        {t('chip.engagement', { value: Math.round(engagement) })}
-      </span>
-      <span className="chip-weakest">
-        <NeedIcon need={weakest} size={12} />{' '}
-        {t('chip.weakest', { need: needLabel(weakest), pct: Math.round(needs[weakest] * 100) })}
+      <span className="chip-text">
+        <strong className="chip-name">{neighborhood.name}</strong>
+        <span className="chip-subtitle">
+          {t('chip.subtitle', {
+            kind: kindById(kinds, neighborhood.kind).name,
+            residents: neighborhood.residents.toLocaleString('en-GB'),
+          })}
+        </span>
+        <span className="chip-stats">
+          <span>
+            <span className={`tier-dot tier-${tier}`} aria-hidden="true" />{' '}
+            {t('chip.satisfaction', { value: Math.round(satisfaction), tier: t(`tier.${tier}`) })}
+          </span>
+          <span>{t('chip.engagement', { value: Math.round(engagement) })}</span>
+        </span>
+        <span className="chip-weakest">
+          <NeedIcon need={weakest} size={12} />{' '}
+          {t('chip.weakest', { need: needLabel(weakest), pct: Math.round(needs[weakest] * 100) })}
+        </span>
+        {lapsed > 0 && <span className="chip-lapsed">⌛ {t('chip.lapsed', { count: lapsed })}</span>}
       </span>
       <span className="chip-bars" aria-hidden="true">
         {shown.map((need) => (
-          <span key={need} className="chip-bar" title={needLabel(need)}>
-            <span
-              className="chip-bar-fill"
-              style={{ height: `${Math.round(needs[need] * 100)}%`, background: NEED_COLORS[need] }}
-            />
+          <span key={need} className="chip-bar-col" title={needLabel(need)}>
+            <span className="chip-bar">
+              <span
+                className="chip-bar-fill"
+                style={{ height: `${Math.round(needs[need] * 100)}%`, background: NEED_COLORS[need] }}
+              />
+            </span>
+            <NeedIcon need={need} size={11} />
           </span>
         ))}
       </span>
-      {lapsed > 0 && <span className="chip-lapsed">⌛ {t('chip.lapsed', { count: lapsed })}</span>}
     </div>
   )
 }

@@ -4,35 +4,38 @@
 }
 
 .research-section h3 {
-  margin: 0 0 0.5rem;
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--ink-soft);
+  margin: 0 2.4rem 0.5rem 0;
+  font-size: 1.3rem;
+  color: var(--ink-strong);
 }
 
 .tech-branch {
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.9rem;
 }
 
 .tech-branch h4 {
-  margin: 0 0 0.4rem;
-  font-size: 0.85rem;
-  color: #3f4c38;
+  margin: 0 0 0.45rem;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ink-soft);
 }
 
+/* Each technology is a library card: what it does, and its honest limits. */
 .tech-card {
   display: grid;
-  gap: 0.3rem;
-  margin-bottom: 0.5rem;
-  padding: 0.6rem 0.7rem;
-  border: 1px solid #dfe7d4;
-  border-radius: 0.7rem;
-  background: #fafcf4;
+  gap: 0.35rem;
+  margin-bottom: 0.55rem;
+  padding: 0.7rem 0.75rem;
+  border-radius: var(--cut-m);
+  background: #f8f9f0;
+  box-shadow: inset 0 0 0 1px var(--rule), 0 2px 0 var(--paper-edge);
 }
 
 .tech-card.researched {
-  background: var(--surface-soft);
+  background: var(--paper-deep);
+  box-shadow: none;
 }
 
 .tech-card.locked {
@@ -47,13 +50,15 @@
 }
 
 .tech-name {
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--ink-strong);
 }
 
 .confidence {
   padding: 0.15rem 0.5rem;
-  border-radius: 999px;
+  border-radius: var(--cut-s);
   font-size: 0.68rem;
   font-weight: 600;
   white-space: nowrap;
@@ -82,8 +87,10 @@
 
 .tech-limit {
   margin: 0;
-  font-size: 0.76rem;
-  color: var(--ink-faint);
+  font-family: var(--font-serif);
+  font-size: 0.86rem;
+  font-style: italic;
+  color: var(--ink-soft);
 }
 
 .tech-foot {
@@ -102,20 +109,22 @@
   min-height: 2rem;
   padding: 0.25rem 0.9rem;
   border: none;
-  border-radius: 0.6rem;
-  background: #5b9050;
+  border-radius: var(--cut-s);
+  background: var(--primary);
   color: #fff;
-  font-size: 0.8rem;
+  font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
+  box-shadow: 0 2px 0 var(--primary-strong);
 }
 
 .tech-learn:hover:not(:disabled) {
-  background: #4d7f43;
+  background: var(--primary-strong);
 }
 
 .tech-learn:disabled {
-  background: #c7cfbb;
+  box-shadow: inset 0 0 0 1px var(--rule);
+  background: var(--paper-deep);
   color: var(--ink-faint);
   cursor: not-allowed;
 }

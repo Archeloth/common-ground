@@ -527,10 +527,7 @@ export default function TownMap({
             else bubbleElsRef.current.delete(bubble.key)
           }}
         >
-          <p>
-            <span aria-hidden="true">{'⌛'} </span>
-            {bubble.text}
-          </p>
+          <p>{bubble.text}</p>
           <div className="expiry-bubble-actions">
             <button
               type="button"
@@ -541,10 +538,10 @@ export default function TownMap({
             >
               {bubble.renewLabel}
             </button>
-            <button type="button" onClick={() => onShow(bubble.neighborhoodId)}>
+            <button type="button" className="expiry-link" onClick={() => onShow(bubble.neighborhoodId)}>
               {t('expiry.open')}
             </button>
-            <button type="button" onClick={() => onDismiss(bubble.key)}>
+            <button type="button" className="expiry-link" onClick={() => onDismiss(bubble.key)}>
               {t('expiry.dismiss')}
             </button>
           </div>

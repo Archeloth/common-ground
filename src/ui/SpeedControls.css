@@ -1,42 +1,41 @@
+/* Four small buttons sharing one strip of paper on the dark rail. */
 .speed-group {
   display: inline-flex;
   overflow: hidden;
-  border: 1px solid rgba(31, 43, 28, 0.22);
-  border-radius: 0.6rem;
-  background: rgba(255, 255, 255, 0.75);
+  padding: 0.15rem;
+  gap: 0.1rem;
+  border-radius: var(--cut-s);
+  background: rgba(241, 243, 230, 0.12);
 }
 
 .speed-segment {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 2.4rem;
-  height: 1.9rem;
+  min-width: 2.3rem;
+  height: 1.85rem;
   padding: 0 0.55rem;
   border: none;
-  border-left: 1px solid rgba(31, 43, 28, 0.14);
+  border-radius: 0.4rem 0.32rem 0.42rem 0.36rem;
   background: transparent;
-  color: var(--ink);
+  color: var(--on-dark);
   fill: currentColor;
   cursor: pointer;
 }
 
-.speed-segment:first-child {
-  border-left: none;
-}
-
 .speed-segment:hover {
-  background: var(--surface-soft);
+  background: rgba(241, 243, 230, 0.16);
 }
 
 .speed-segment:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: -2px;
+  outline: 2px dashed var(--on-dark);
+  outline-offset: -3px;
 }
 
 .speed-segment.active {
-  background: var(--forest);
-  color: var(--on-dark);
+  background: var(--paper);
+  color: var(--ink-strong);
+  box-shadow: 0 2px 0 #1b2b20;
 }
 
 /* While paused, Play breathes gently so the next step is obvious. */
@@ -50,18 +49,18 @@
     background: transparent;
   }
   50% {
-    background: var(--primary-soft);
+    background: rgba(241, 243, 230, 0.3);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .speed-segment.nudge {
     animation: none;
-    background: var(--primary-soft);
+    background: rgba(241, 243, 230, 0.3);
   }
 }
 
 :root[data-motion='reduced'] .speed-segment.nudge {
   animation: none;
-  background: var(--primary-soft);
+  background: rgba(241, 243, 230, 0.3);
 }

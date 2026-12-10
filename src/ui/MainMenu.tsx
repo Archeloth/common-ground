@@ -23,6 +23,8 @@ interface MainMenuProps {
 
 type View = 'main' | 'newGame' | 'load' | 'settings' | 'credits'
 
+const SAYING_COUNT = 6
+
 function savedLine(meta: SlotMeta): string {
   const date = new Date(meta.savedAt)
   const time = Number.isNaN(date.getTime())
@@ -45,6 +47,8 @@ export default function MainMenu({
   onHowToPlay,
 }: MainMenuProps) {
   const [view, setView] = useState<View>('main')
+  // One saying per visit to the menu, chosen once so it does not flicker.
+  const [saying] = useState(() => 1 + Math.floor(Math.random() * SAYING_COUNT))
   const fileRef = useRef<HTMLInputElement>(null)
   const autosave = saves.meta.auto
   const manual = SLOT_KEYS.filter((key) => key !== 'auto')
@@ -52,12 +56,13 @@ export default function MainMenu({
   return (
     <div className="main-menu">
       <div className="menu-backdrop" aria-hidden="true">
+        <span className="menu-river" />
         <span className="menu-blob b1" />
         <span className="menu-blob b2" />
         <span className="menu-blob b3" />
         <span className="menu-blob b4" />
         <span className="menu-blob b5" />
-        <span className="menu-river" />
+        <span className="menu-blob b6" />
       </div>
 
       <main className={`menu-card${view === 'newGame' ? ' wide' : ''}`}>
@@ -217,6 +222,13 @@ export default function MainMenu({
               </button>
             </div>
           </section>
+        )}
+
+        {view === 'main' && (
+          <figure className="menu-saying">
+            <figcaption className="sr-only">{t('menu.sayingsLabel')}</figcaption>
+            <blockquote>{t(`menu.saying.${saying}`)}</blockquote>
+          </figure>
         )}
 
         <p className="menu-about">
